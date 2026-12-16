@@ -1,0 +1,51 @@
+{%- doc -%}
+  Un beneficio Calidoso: ícono ilustrado + título + texto.
+{%- enddoc -%}
+<div class="calidoso-highlight" {{ block.shopify_attributes }}>
+  <span class="calidoso-highlight__icon">
+    {%- render 'calidoso-icon', icon: block.settings.icon -%}
+  </span>
+  <div class="calidoso-highlight__body">
+    {%- if block.settings.title != blank -%}
+      <p class="calidoso-highlight__title">{{ block.settings.title }}</p>
+    {%- endif -%}
+    {%- if block.settings.text != blank -%}
+      <p class="calidoso-highlight__text">{{ block.settings.text }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Beneficio",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Ícono",
+      "options": [
+        { "value": "garantia", "label": "Garantía (sello)" },
+        { "value": "envios", "label": "Envíos (camión)" },
+        { "value": "destacar", "label": "Destacar (destello)" },
+        { "value": "outfit", "label": "Outfit (camisa + bermuda)" },
+        { "value": "plan", "label": "Todo plan (maracas)" },
+        { "value": "camisa", "label": "Fácil de llevar (camisa)" }
+      ],
+      "default": "garantia"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Beneficio"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "Texto"
+    }
+  ],
+  "presets": [{ "name": "Beneficio" }]
+}
+{% endschema %}

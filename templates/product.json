@@ -216,6 +216,90 @@
               },
               "block_order": []
             },
+            "calidoso_badges": {
+              "type": "calidoso-highlights",
+              "name": "Insignias: garantía y envíos",
+              "settings": {
+                "layout": "badges",
+                "heading": "",
+                "columns": "2",
+                "accent_color": "#B02042",
+                "card_background": "#FFFAEF"
+              },
+              "blocks": {
+                "badge_garantia": {
+                  "type": "_calidoso-highlight",
+                  "settings": {
+                    "icon": "garantia",
+                    "title": "Garantía",
+                    "text": "Si no te vuela la cabeza, te devolvemos tu dinero."
+                  }
+                },
+                "badge_envios": {
+                  "type": "_calidoso-highlight",
+                  "settings": {
+                    "icon": "envios",
+                    "title": "Envíos",
+                    "text": "Entregas rápidas a todo el país. Tu estilo no puede esperar."
+                  }
+                }
+              },
+              "block_order": [
+                "badge_garantia",
+                "badge_envios"
+              ]
+            },
+            "calidoso_motivos": {
+              "type": "calidoso-highlights",
+              "name": "Motivos: ¿por qué una Calidoso?",
+              "settings": {
+                "layout": "list",
+                "heading": "¿Por qué una Calidoso?",
+                "columns": "2",
+                "accent_color": "#B02042",
+                "card_background": "#FFFAEF"
+              },
+              "blocks": {
+                "motivo_destacar": {
+                  "type": "_calidoso-highlight",
+                  "settings": {
+                    "icon": "destacar",
+                    "title": "Te hace destacar",
+                    "text": "Naranja, fucsia y azul que se ven desde el otro lado de la pista."
+                  }
+                },
+                "motivo_outfit": {
+                  "type": "_calidoso-highlight",
+                  "settings": {
+                    "icon": "outfit",
+                    "title": "Te arregla el outfit",
+                    "text": "Con un jean o una bermuda lisa ya estás listo."
+                  }
+                },
+                "motivo_plan": {
+                  "type": "_calidoso-highlight",
+                  "settings": {
+                    "icon": "plan",
+                    "title": "Sirve para todo plan",
+                    "text": "Rumba, vacaciones, asados y ferias."
+                  }
+                },
+                "motivo_llevar": {
+                  "type": "_calidoso-highlight",
+                  "settings": {
+                    "icon": "camisa",
+                    "title": "Es fácil de llevar",
+                    "text": "Manga corta, cuello clásico y botones al frente."
+                  }
+                }
+              },
+              "block_order": [
+                "motivo_destacar",
+                "motivo_outfit",
+                "motivo_plan",
+                "motivo_llevar"
+              ]
+            },
             "text_aEtTtq": {
               "type": "text",
               "name": "t:names.product_description",
@@ -247,6 +331,8 @@
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
+            "calidoso_badges",
+            "calidoso_motivos",
             "text_aEtTtq"
           ]
         },

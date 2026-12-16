@@ -1,0 +1,108 @@
+{%- doc -%}
+  Íconos ilustrados de Calidoso Shirts (SVG inline, multicolor).
+
+  @param {string} icon - garantia | envios | destacar | outfit | plan | camisa
+
+  @example
+  {% render 'calidoso-icon', icon: 'garantia' %}
+{%- enddoc -%}
+{%- liquid
+  assign c_red = 'var(--cal-red, #B02042)'
+  assign c_orange = 'var(--cal-orange, #F07E2D)'
+  assign c_yellow = 'var(--cal-yellow, #FBBA33)'
+  assign c_cream = 'var(--cal-cream, #FFFAEF)'
+  assign c_fuchsia = 'var(--cal-fuchsia, #E5197F)'
+  assign c_blue = 'var(--cal-blue, #1F6FD1)'
+-%}
+<svg
+  class="calidoso-icon"
+  viewBox="0 0 48 48"
+  fill="none"
+  stroke="{{ c_red }}"
+  stroke-width="2.25"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  {%- case icon -%}
+    {%- when 'garantia' -%}
+      {%- comment -%} Sello con estallido: "te vuela la cabeza" {%- endcomment -%}
+      <path
+        fill="{{ c_yellow }}"
+        d="M24 3l3.6 4.4 5.4-1.8 1 5.6 5.6 1-1.8 5.4L42.2 21l-3.7 4.3 1.8 5.4-5.6 1-1 5.6-5.4-1.8L24 39.9l-4.3-4.4-5.4 1.8-1-5.6-5.6-1 1.8-5.4L5.8 21l4.4-3.4-1.8-5.4 5.6-1 1-5.6 5.4 1.8z"
+      />
+      <circle cx="24" cy="21.5" r="10" fill="{{ c_cream }}"/>
+      <path d="M19.5 21.8l3.2 3.2 6-6.6" stroke-width="2.75"/>
+      <path d="M17 39.5l-2.5 6 4-1.2 2 3.2 2-6.2M31 39.5l2.5 6-4-1.2-2 3.2-2-6.2" fill="{{ c_orange }}"/>
+    {%- when 'envios' -%}
+      {%- comment -%} Camión rápido con líneas de velocidad {%- endcomment -%}
+      <path d="M3 17h8M1.5 23h9M5 29h6" stroke="{{ c_orange }}" stroke-width="2.5"/>
+      <rect x="13" y="12" width="20" height="19" rx="2.5" fill="{{ c_orange }}"/>
+      <path d="M33 18h6.2l4.8 6.6V31H33z" fill="{{ c_yellow }}"/>
+      <path d="M36 21h3l2.4 3.5H36z" fill="{{ c_cream }}" stroke-width="1.75"/>
+      <path d="M17 18.5l3 3-3 3M22 18.5l3 3-3 3" stroke="{{ c_cream }}" stroke-width="2"/>
+      <path d="M8 36h38" stroke-width="2"/>
+      <circle cx="19.5" cy="32" r="4" fill="{{ c_cream }}"/>
+      <circle cx="38" cy="32" r="4" fill="{{ c_cream }}"/>
+      <circle cx="19.5" cy="32" r="1.2" fill="{{ c_red }}" stroke="none"/>
+      <circle cx="38" cy="32" r="1.2" fill="{{ c_red }}" stroke="none"/>
+    {%- when 'destacar' -%}
+      {%- comment -%} Destello con rayos naranja, fucsia y azul {%- endcomment -%}
+      <g stroke-width="3">
+        <path d="M24 2.5v4.5M9 9l3.4 3.4" stroke="{{ c_orange }}"/>
+        <path d="M39 9l-3.4 3.4M45.5 24H41" stroke="{{ c_fuchsia }}"/>
+        <path d="M24 45.5V41M9 39l3.4-3.4" stroke="{{ c_blue }}"/>
+        <path d="M2.5 24H7" stroke="{{ c_fuchsia }}"/>
+        <path d="M39 39l-3.4-3.4" stroke="{{ c_orange }}"/>
+      </g>
+      <path
+        fill="{{ c_yellow }}"
+        d="M24 10c1.3 7.6 6.4 12.7 14 14-7.6 1.3-12.7 6.4-14 14-1.3-7.6-6.4-12.7-14-14 7.6-1.3 12.7-6.4 14-14z"
+      />
+      <circle cx="24" cy="24" r="2.4" fill="{{ c_fuchsia }}" stroke="none"/>
+    {%- when 'outfit' -%}
+      {%- comment -%} Camisa + bermuda: outfit resuelto {%- endcomment -%}
+      <path
+        fill="{{ c_orange }}"
+        d="M10.5 6.5L5 9l-3 5.5 3.6 2 1.8-2.4V30h16V14.1l1.8 2.4 3.6-2L25.8 9l-5.5-2.5c-1.2 1.9-8.6 1.9-9.8 0z"
+      />
+      <path d="M10.5 6.5l2.4 4.3 2.5-2.5 2.5 2.5 2.4-4.3" fill="{{ c_cream }}" stroke-width="1.75"/>
+      <circle cx="15.4" cy="15.5" r="1" fill="{{ c_red }}" stroke="none"/>
+      <circle cx="15.4" cy="20" r="1" fill="{{ c_red }}" stroke="none"/>
+      <circle cx="15.4" cy="24.5" r="1" fill="{{ c_red }}" stroke="none"/>
+      <circle cx="9.5" cy="19" r="1.4" fill="{{ c_yellow }}" stroke="none"/>
+      <circle cx="21" cy="26" r="1.4" fill="{{ c_yellow }}" stroke="none"/>
+      <path d="M27 22h17l2 21h-8l-2.5-11-2.5 11h-8z" fill="{{ c_blue }}"/>
+      <path d="M27.3 25.5h16.5M35.5 25.5v6.5" stroke-width="1.75"/>
+      <path d="M40 4v7M36.5 7.5h7" stroke="{{ c_yellow }}" stroke-width="2.75"/>
+    {%- when 'plan' -%}
+      {%- comment -%} Maracas cruzadas: rumba, asado, feria {%- endcomment -%}
+      <path d="M5 6l3 2.5M43 6l-3 2.5M24 2v5" stroke="{{ c_orange }}" stroke-width="2.5"/>
+      <path d="M19.5 22l9 20M28.5 22l-9 20" stroke-width="3.5"/>
+      <ellipse cx="15" cy="15" rx="7.5" ry="9.5" transform="rotate(-25 15 15)" fill="{{ c_orange }}"/>
+      <ellipse cx="33" cy="15" rx="7.5" ry="9.5" transform="rotate(25 33 15)" fill="{{ c_yellow }}"/>
+      <path d="M9.6 13.2c3.4 1.9 6.9 2.2 10.5 1.1" stroke-width="1.75"/>
+      <path d="M38.4 13.2c-3.4 1.9-6.9 2.2-10.5 1.1" stroke-width="1.75"/>
+      <circle cx="13.5" cy="9.8" r="1.2" fill="{{ c_cream }}" stroke="none"/>
+      <circle cx="17.4" cy="19.2" r="1.2" fill="{{ c_cream }}" stroke="none"/>
+      <circle cx="34.5" cy="9.8" r="1.2" fill="{{ c_red }}" stroke="none"/>
+      <circle cx="30.6" cy="19.2" r="1.2" fill="{{ c_red }}" stroke="none"/>
+    {%- when 'camisa' -%}
+      {%- comment -%} Camisa manga corta, cuello clásico, botones al frente {%- endcomment -%}
+      <path
+        fill="{{ c_yellow }}"
+        d="M17 6L8 10l-5 9 6 3.2 3-3.9V43h24V18.3l3 3.9 6-3.2-5-9-9-4c-2 3.1-12 3.1-14 0z"
+      />
+      <path d="M17 6l4 7.5 3-3.6 3 3.6L31 6" fill="{{ c_cream }}" stroke-width="2"/>
+      <path d="M24 10v33" stroke-width="1.75"/>
+      <circle cx="26.3" cy="18" r="1.3" fill="{{ c_red }}" stroke="none"/>
+      <circle cx="26.3" cy="25" r="1.3" fill="{{ c_red }}" stroke="none"/>
+      <circle cx="26.3" cy="32" r="1.3" fill="{{ c_red }}" stroke="none"/>
+      <path d="M14.5 27c1.5-2.5 4-3 5.5-2-1 2-3 3.4-5.5 2zM31 36c1.5-2.5 4-3 5.5-2-1 2-3 3.4-5.5 2z" fill="{{ c_orange }}" stroke-width="1.5"/>
+      <path d="M5.5 16.5l4.6 2.5M42.5 16.5l-4.6 2.5" stroke-width="1.75"/>
+    {%- else -%}
+      <circle cx="24" cy="24" r="18" fill="{{ c_yellow }}"/>
+  {%- endcase -%}
+</svg>
