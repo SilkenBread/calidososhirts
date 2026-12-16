@@ -391,6 +391,14 @@
       "add_to_cart_error": "Error adding to cart",
       "quantity_error_max": "This item has a maximum of {{ maximum }}",
       "sold_out": "Sold out",
+      "size_guide": {
+        "open": "Size guide",
+        "title": "Size guide",
+        "size": "Size",
+        "chest_width": "Chest width",
+        "total_length": "Total length",
+        "sleeve_length": "Sleeve length"
+      },
       "unavailable": "Unavailable",
       "quantity": "Quantity",
       "quantity_increments": "Increments of {{ increment }}",

@@ -22,6 +22,13 @@
     assign has_custom_variant_buttons = true
   endif
   assign fieldset_index = 0
+  
+  # Size guide: shown next to the "Talla" / "Size" option label when the product
+  # has a custom.size_guide metaobject assigned.
+  assign size_guide = product_resource.metafields.custom.size_guide.value
+  assign size_guide_option_names = 'talla,size' | split: ','
+  assign size_guide_drawer_id = 'SizeGuide-' | append: block.id | append: '-' | append: product_resource.id
+  assign has_size_guide_option = false
 %}
 
 {% unless product_resource.has_only_default_variant %}
@@ -66,6 +73,13 @@
             endif
           endif
 
+          assign option_name_normalized = product_option.name | strip | downcase
+          assign show_size_guide = false
+          if size_guide != blank and size_guide_option_names contains option_name_normalized
+            assign show_size_guide = true
+            assign has_size_guide_option = true
+          endif
+
           if variant_style == 'buttons' and settings.variant_button_width == 'equal-width-buttons'
             assign fieldset_id = section.id | append: '-' | append: product_resource.id | append: '-' | append: product_option.name | handleize
             assign option_id_attribute = 'data-option-id="' | append: fieldset_id | append: '"'
@@ -93,11 +107,16 @@
             ref="fieldsets[]"
             {{ option_id_attribute }}
           >
-            <legend>
+            <legend{% if show_size_guide %} class="variant-option__label-row"{% endif %}>
+              {%- if show_size_guide -%}<span>{%- endif -%}
               {{ product_option.name | escape -}}
               {%- if variant_style == 'swatch' -%}
                 <span class="variant-option__swatch-value">{{ product_option.selected_value }}</span>
               {%- endif %}
+              {%- if show_size_guide -%}
+                </span>
+                {% render 'size-guide-button', drawer_id: size_guide_drawer_id %}
+              {%- endif -%}
             </legend>
             {%- for product_option_value in product_option.values -%}
               {% if product_option_value.size > longest_value and option_id_attribute %}
@@ -190,7 +209,14 @@
           %}
 
           <div class="variant-option variant-option--dropdowns">
-            <label for="Option-{{ block.id }}-{{ forloop.index0 }}">{{ product_option.name | escape }}</label>
+            {%- if show_size_guide -%}
+              <div class="variant-option__label-row">
+                <label for="Option-{{ block.id }}-{{ forloop.index0 }}">{{ product_option.name | escape }}</label>
+                {% render 'size-guide-button', drawer_id: size_guide_drawer_id %}
+              </div>
+            {%- else -%}
+              <label for="Option-{{ block.id }}-{{ forloop.index0 }}">{{ product_option.name | escape }}</label>
+            {%- endif -%}
             <div
               class="variant-option__select-wrapper"
               style="
@@ -242,6 +268,10 @@
       </script>
     </form>
   </variant-picker>
+
+  {%- if has_size_guide_option -%}
+    {% render 'size-guide-drawer', size_guide: size_guide, drawer_id: size_guide_drawer_id %}
+  {%- endif -%}
 {% endunless %}
 
 {% render 'swatch-styles' %}

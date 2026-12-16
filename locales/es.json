@@ -343,6 +343,14 @@
       "adding_to_cart": "Agregando...",
       "add_to_cart_error": "Error al agregar al carrito",
       "sold_out": "Agotado",
+      "size_guide": {
+        "open": "Guía de tallas",
+        "title": "Guía de tallas",
+        "size": "Talla",
+        "chest_width": "Ancho de pecho",
+        "total_length": "Largo total",
+        "sleeve_length": "Largo de manga"
+      },
       "unavailable": "No disponible",
       "quantity_error_max": "Este artículo tiene un máximo de {{ maximum }}.",
       "quantity": "Cantidad",
